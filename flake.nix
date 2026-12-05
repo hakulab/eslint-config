@@ -2,7 +2,7 @@
   description = "Shared ESLint flat configs for JavaScript and TypeScript";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     devkit = {
       url = "github:hakulab/devkit/v3";
       inputs.nixpkgs.follows = "nixpkgs";
