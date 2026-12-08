@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     devkit = {
-      url = "github:hakulab/devkit/v4";
+      url = "github:hakulab/devkit/v5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
