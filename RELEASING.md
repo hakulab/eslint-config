@@ -18,7 +18,7 @@ Bump the manifest without an npm-generated tag, then draft the notes:
 
 ```bash
 pnpm version X.Y.Z --no-git-tag-version
-nix run github:hakulab/devkit/v5#changelog -- vX.Y.Z
+nix run github:hakulab/devkit/v6#changelog -- vX.Y.Z
 ```
 
 ## Publish
@@ -27,4 +27,4 @@ Pushing the tag runs `tag.yml`, which publishes the npm package and the GitHub R
 
 The trusted publisher for `@hakula139/eslint-config` allows publishing from `hakulab/eslint-config` through `tag.yml`. npm versions are immutable, so fix an already published version with a new one.
 
-Run npm-only commands such as `npm trust` and `npm unpublish` outside the checkout, as [devkit's pnpm guide](https://github.com/hakulab/devkit/blob/v5/docs/hooks.md#declare-pnpm) explains.
+Run npm-only commands such as `npm trust` and `npm unpublish` outside the checkout, as [devkit's pnpm guide](https://github.com/hakulab/devkit/blob/v6/docs/hooks.md#declare-pnpm) explains.
