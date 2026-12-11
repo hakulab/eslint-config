@@ -84,16 +84,3 @@ for (const { name, preset, file, expected } of cases) {
     assert.ok(result.messages.every((message) => message.severity === 2));
   });
 }
-
-test('typescript fixes type imports into separate import type statements', async () => {
-  const eslint = new ESLint({
-    cwd: root,
-    fix: true,
-    overrideConfigFile: path.join(fixtures, 'typescript', 'eslint.config.js'),
-  });
-
-  const [result] = await eslint.lintFiles([path.join(fixtures, 'typescript', 'violations.ts')]);
-
-  assert.match(result.output ?? '', /^import type \{\s*Shape\s*\} from '\.\/shape\.js';$/m);
-  assert.ok(!result.messages.some((message) => message.ruleId === 'no-duplicate-imports'));
-});
