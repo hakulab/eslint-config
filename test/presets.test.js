@@ -38,6 +38,7 @@ const cases = [
     file: 'violations.ts',
     expected: [
       '@typescript-eslint/consistent-type-definitions',
+      '@typescript-eslint/consistent-type-exports',
       '@typescript-eslint/consistent-type-imports',
       '@typescript-eslint/naming-convention',
       '@typescript-eslint/no-non-null-assertion',
@@ -48,6 +49,12 @@ const cases = [
       '@typescript-eslint/switch-exhaustiveness-check',
       'perfectionist/sort-named-imports',
     ],
+  },
+  {
+    name: 'typescript rejects inline-only type imports',
+    preset: 'typescript',
+    file: 'import-type-side-effects.ts',
+    expected: ['@typescript-eslint/no-import-type-side-effects'],
   },
   {
     name: 'typescript rejects default-allowed interpolation types',

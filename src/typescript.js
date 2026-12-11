@@ -13,11 +13,13 @@ export default defineConfig({
     },
   },
   rules: {
+    '@typescript-eslint/consistent-type-exports': 'error',
     '@typescript-eslint/consistent-type-imports': 'error',
     '@typescript-eslint/naming-convention': [
       'error',
       { selector: 'typeLike', format: ['PascalCase'], leadingUnderscore: 'allow' },
     ],
+    '@typescript-eslint/no-import-type-side-effects': 'error',
     '@typescript-eslint/no-unused-vars': ['error', unusedVarsOptions],
     '@typescript-eslint/require-await': 'off',
     '@typescript-eslint/restrict-template-expressions': [

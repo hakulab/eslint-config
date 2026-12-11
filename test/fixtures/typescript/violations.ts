@@ -19,3 +19,5 @@ export function describe(shape: Shape, label: string | undefined, verbose: boole
   }
   return text;
 }
+
+export { Circle };
