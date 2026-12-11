@@ -21,3 +21,5 @@ export function describe(shape: Shape): string {
     return shape.kind;
   }
 }
+
+export type { Shape };

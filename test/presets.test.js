@@ -38,6 +38,7 @@ const cases = [
     file: 'violations.ts',
     expected: [
       '@typescript-eslint/consistent-type-definitions',
+      '@typescript-eslint/consistent-type-exports',
       '@typescript-eslint/consistent-type-imports',
       '@typescript-eslint/naming-convention',
       '@typescript-eslint/no-non-null-assertion',
@@ -48,6 +49,12 @@ const cases = [
       '@typescript-eslint/switch-exhaustiveness-check',
       'perfectionist/sort-named-imports',
     ],
+  },
+  {
+    name: 'typescript rejects inline-only type imports',
+    preset: 'typescript',
+    file: 'import-type-side-effects.ts',
+    expected: ['@typescript-eslint/no-import-type-side-effects'],
   },
   {
     name: 'typescript rejects default-allowed interpolation types',
@@ -77,3 +84,16 @@ for (const { name, preset, file, expected } of cases) {
     assert.ok(result.messages.every((message) => message.severity === 2));
   });
 }
+
+test('typescript fixes type imports into separate import type statements', async () => {
+  const eslint = new ESLint({
+    cwd: root,
+    fix: true,
+    overrideConfigFile: path.join(fixtures, 'typescript', 'eslint.config.js'),
+  });
+
+  const [result] = await eslint.lintFiles([path.join(fixtures, 'typescript', 'violations.ts')]);
+
+  assert.match(result.output ?? '', /^import type \{\s*Shape\s*\} from '\.\/shape\.js';$/m);
+  assert.ok(!result.messages.some((message) => message.ruleId === 'no-duplicate-imports'));
+});

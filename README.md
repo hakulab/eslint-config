@@ -13,7 +13,7 @@ Lints every file ESLint lints with `@eslint/js` recommended, strict equality, br
 
 ### `@hakula139/eslint-config/typescript`
 
-Lints `**/*.{ts,tsx,mts,cts}` with typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, PascalCase type names, separate type imports, exhaustive `switch`, and template literals that interpolate only strings and numbers.
+Lints `**/*.{ts,tsx,mts,cts}` with typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, PascalCase type names, type-only imports and exports (`@typescript-eslint/consistent-type-imports` autofixing unmarked imports to separate `import type` statements, `@typescript-eslint/consistent-type-exports`, and `@typescript-eslint/no-import-type-side-effects` disallowing inline-only `type` imports), exhaustive `switch`, and template literals that interpolate only strings and numbers.
 
 ### Exceptions
 
