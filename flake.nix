@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     devkit = {
-      url = "github:hakulab/devkit/v9";
+      url = "github:hakulab/devkit/v12";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -25,7 +25,6 @@
           src = ./.;
           hooks = {
             eslint.enable = true;
-            markdownlint-cli2.settings.configPath = ".markdownlint-cli2.jsonc";
             prettier.enable = true;
           };
         };
