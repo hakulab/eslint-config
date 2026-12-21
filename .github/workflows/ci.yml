@@ -18,13 +18,13 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix.yml@v9
+    uses: hakulab/devkit/.github/workflows/nix.yml@v12
 
   node:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/node.yml@v9
+    uses: hakulab/devkit/.github/workflows/node.yml@v12
     with:
       coverage: false
 
@@ -40,4 +40,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v9
+        uses: hakulab/devkit/.github/actions/ci-result@v12
