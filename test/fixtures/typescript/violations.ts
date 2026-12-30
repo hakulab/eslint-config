@@ -4,8 +4,7 @@ export type point = { x: number };
 
 export function describe(shape: Shape, label: string | undefined, verbose: boolean): string {
   const unused = 0;
-  const fallback: Circle = unitCircle;
-  let text = label ?? fallback.kind;
+  let text = label ?? unitCircle.kind;
   text += label!;
   text += label as string;
   text += ` verbose: ${verbose}`;
